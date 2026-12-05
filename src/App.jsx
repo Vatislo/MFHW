@@ -1,12 +1,11 @@
 import './App.css'
-import { EditName } from "./components/EditName.jsx"
-import { Ticker } from "./components/Ticker.jsx"
+import { One, Two } from "./components/index"
 
 export function App() {
   return (
     <>
-      <EditName />
-      <Ticker />
+      <One />
+      <Two />
     </>
   )
 }
