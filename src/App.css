@@ -2,6 +2,7 @@ body {
     background-image: url(https://cdn.lifehacker.ru/wp-content/uploads/2017/03/bluesky_1488891825.jpg);
     background-repeat: no-repeat;
     background-size: cover;
+    height: 100vh;
     padding: 10px;
 }
 
