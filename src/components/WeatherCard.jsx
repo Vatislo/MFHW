@@ -12,8 +12,6 @@ export function WeatherCard({ location = "minsk", unit = "metric" }) {
     useEffect(() => {
         const fetchWeather = async () => {
             try {
-                setLoad(true)
-                setErr(null)
                 const res = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${location}&appid=${API_KEY}&units=${unit}`);
                 if (!res.ok) throw new Error('Ошибка загрузки')
                 const data = await res.json()
