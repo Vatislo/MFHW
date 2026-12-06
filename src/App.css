@@ -1,0 +1,12 @@
+body {
+    background-image: url(https://cdn.lifehacker.ru/wp-content/uploads/2017/03/bluesky_1488891825.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 10px;
+}
+
+.unBlock {
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 10px;
+}
