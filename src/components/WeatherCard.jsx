@@ -10,8 +10,6 @@ export function WeatherCard({ location = "minsk", unit = "metric" }) {
     const [err, setErr] = useState(null)
 
     useEffect(() => {
-        let cancelled = false
-
         const fetchWeather = async () => {
             try {
                 setLoad(true)
@@ -19,24 +17,20 @@ export function WeatherCard({ location = "minsk", unit = "metric" }) {
                 const res = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${location}&appid=${API_KEY}&units=${unit}`);
                 if (!res.ok) throw new Error('Ошибка загрузки')
                 const data = await res.json()
-                if (!cancelled) setWeather(data)
+                setWeather(data)
             } catch (err) {
-                if (!cancelled) setErr(err.message);
+                setErr(err.message);
             } finally {
-                if (!cancelled) setLoad(false);
+                setLoad(false);
             }
         }
 
         fetchWeather()
-
-        return () => {
-            cancelled = true
-        }
     }, [location, unit])
 
     if (load) return <LoadingSpinner />;
     if (err) return <Alert>Не удалось загрузить погоду: {err}</Alert>;
-    if (!weather) return null;
+    if (!weather) return <Alert>Не удалось получить информацию о погоде</Alert>;
 
     const degree = unit === 'imperial' ? '°F' : '°C'
     const windUnit = unit === 'imperial' ? 'миль/ч' : 'м/с'

@@ -9,13 +9,14 @@ import {
 } from '@/components/ui/select'
 
 const items = [
+    { label: "Выберите систему", value: null },
     { label: "Метрические C°", value: "metric" },
     { label: "Имперские F°", value: "imperial" },
 ]
 
-export function UnitSelect({ value, onValueChange }) {
+export function UnitSelect({ onValueChange }) {
     return (
-        <Select items={items} value={value} onValueChange={(next) => next && onValueChange(next)}>
+        <Select items={items} onValueChange={onValueChange}>
             <SelectTrigger className="w-48">
                 <SelectValue />
             </SelectTrigger>

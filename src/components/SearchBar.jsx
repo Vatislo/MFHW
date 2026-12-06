@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 
-export function SearchBar({ onSearch, placeholder = "Введите локацию" }) {
+export function SearchBar({ onSearch }) {
     const [query, setQuery] = useState('')
 
     const submit = (event) => {
@@ -15,7 +15,7 @@ export function SearchBar({ onSearch, placeholder = "Введите локаци
     return (
         <form className="flex gap-3 unBlock" onSubmit={submit}>
             <Input
-                placeholder={placeholder}
+                placeholder={"Введите локацию"}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
             />
