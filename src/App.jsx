@@ -9,7 +9,7 @@ export function App() {
   return (
     <>
       <div className='unBlock absolute top-2 left-2'>
-        <UnitSelect onValueChange={setUnit} />
+        <UnitSelect onValueChange={setUnit} unit={unit} />
       </div>
       <div className='flex flex-col gap-2 justify-center max-w-100 mx-auto'>
         <SearchBar onSearch={setLocation} />

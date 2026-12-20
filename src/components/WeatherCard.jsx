@@ -7,9 +7,10 @@ const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY;
 export function WeatherCard({ location = "minsk", unit = "metric" }) {
     const [weather, setWeather] = useState(null)
     const [load, setLoad] = useState(true)
-    const [err, setErr] = useState(null)
+    const [errorMsg, setErrorMsg] = useState('')
 
     useEffect(() => {
+        setErrorMsg('')
         const fetchWeather = async () => {
             try {
                 const res = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${location}&appid=${API_KEY}&units=${unit}`);
@@ -17,7 +18,7 @@ export function WeatherCard({ location = "minsk", unit = "metric" }) {
                 const data = await res.json()
                 setWeather(data)
             } catch (err) {
-                setErr(err.message);
+                setErrorMsg(err.message);
             } finally {
                 setLoad(false);
             }
@@ -27,7 +28,7 @@ export function WeatherCard({ location = "minsk", unit = "metric" }) {
     }, [location, unit])
 
     if (load) return <LoadingSpinner />;
-    if (err) return <Alert>Не удалось загрузить погоду: {err}</Alert>;
+    if (errorMsg) return <Alert>Не удалось загрузить погоду: {errorMsg}</Alert>;
     if (!weather) return <Alert>Не удалось получить информацию о погоде</Alert>;
 
     const degree = unit === 'imperial' ? '°F' : '°C'
